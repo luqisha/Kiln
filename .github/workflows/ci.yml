@@ -25,10 +25,7 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync
-      - run: uv run ruff format --check .
-      - run: uv run ruff check .
-      - run: uv run mypy app tests
-      - run: uv run lint-imports
+      - run: make lint
 
   unit:
     runs-on: ubuntu-24.04
@@ -39,10 +36,8 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync
-      - name: Unit tests with coverage gate
-        run: uv run pytest -m "not docker and not db" -n auto --cov --cov-report=term-missing
-      - name: 100% branch coverage on security-critical modules
-        run: uv run coverage report --include="app/log.py" --fail-under=100
+      - name: Unit tests with coverage gates (global and security-critical modules)
+        run: make test
       # Add jobs as their milestones land (ENGINEERING.md §6):
       #   db          (PLAN.md Step 1): pytest -m db + alembic upgrade/check/downgrade round-trip
       #   integration (PLAN.md Step 2): pytest -m docker

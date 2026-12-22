@@ -1,5 +1,4 @@
-# Developer commands. `make check` runs what the CI lint and unit jobs run.
-# Keep the check target in sync with .github/workflows/ci.yml.
+# Developer commands. CI runs `make lint` and `make test`, so `make check` matches CI.
 
 .PHONY: check fix lint test test-docker
 
