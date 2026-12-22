@@ -343,5 +343,5 @@ A milestone is done only when:
 4. Add `.pre-commit-config.yaml`; run `pre-commit install`.
 5. Add `.github/workflows/ci.yml`, `.github/pull_request_template.md`, `CODEOWNERS`, `renovate.json`.
 6. Add `app/errors.py` (exception hierarchy + `FailureReason`), `app/log.py` (structlog + redaction; not `logging.py`, to avoid shadowing the stdlib name) as the first code, since every later module depends on them.
-7. Add `CLAUDE.md` pointing the coding agent at `docs/PLAN.md` and `docs/ENGINEERING.md`, with the commands: `uv run ruff format`, `uv run ruff check --fix`, `uv run mypy app`, `uv run pytest -m "not docker"`.
+7. Add `AGENTS.md` (and a `CLAUDE.md` that imports it with `@AGENTS.md`) pointing the coding agent at `docs/PLAN.md` and `docs/ENGINEERING.md`, with the commands: `uv run ruff format`, `uv run ruff check --fix`, `uv run mypy app`, `uv run pytest -m "not docker"`.
 8. Write ADR-0001 recording the stack choices in PLAN.md §2.

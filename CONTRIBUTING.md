@@ -35,7 +35,7 @@ If a change makes a doc wrong, fix the doc in the same commit. The milestone rev
 | finishes a milestone step | The **Status** column in `ARCHITECTURE.md` |
 | changes how a recipe in this file works | `CONTRIBUTING.md` |
 | changes a coding, testing, or git rule | `docs/ENGINEERING.md` |
-| changes a command or a rule that agents must follow | `CLAUDE.md` |
+| changes a command or a rule that agents must follow | `AGENTS.md` |
 | changes the set-up steps | `README.md` |
 | adds a setting to `app/config.py` | `.env.example` |
 | changes behavior that the spec describes | `docs/PLAN.md` |
