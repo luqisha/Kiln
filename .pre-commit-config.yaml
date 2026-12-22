@@ -1,4 +1,6 @@
 # Ruff and mypy run from the project venv so their versions always match uv.lock.
+default_install_hook_types: [pre-commit, commit-msg]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -10,6 +12,14 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
       - id: detect-private-key
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        # Keep in sync with ENGINEERING.md §5 and .github/workflows/pr-title.yml.
+        args: [--strict, feat, fix, perf, refactor, test, docs, build, ci, chore, revert]
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.0

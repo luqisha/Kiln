@@ -236,7 +236,7 @@ show_missing = true
 ## 5. Git Workflow
 
 * **Trunk-based.** `main` is always releasable. Short-lived branches (`feat/…`, `fix/…`, `chore/…`), merged within ~2 days.
-* **Conventional Commits** (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`, `ci:`; `!` for breaking). Enables automated changelog.
+* **Conventional Commits** (`feat:`, `fix:`, `perf:`, `refactor:`, `test:`, `docs:`, `build:`, `ci:`, `chore:`, `revert:`; optional scope, `!` for breaking). Enables automated changelog. The `commit-msg` hook checks commit messages; the `pr-title` workflow checks PR titles.
 * **Squash-merge** PRs. PR title = final commit message.
 * **Branch protection on `main`:** PR required, CI green, 1 approval, no force push, linear history, signed commits recommended.
 * **PR size:** aim < 400 changed lines excluding lockfile and migrations. Split larger work. *(review)*

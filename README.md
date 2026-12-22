@@ -12,7 +12,7 @@ Requires [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```bash
 uv sync                          # install Python 3.14 deps from uv.lock
-uv run pre-commit install        # format, lint, type, secret checks on commit
+uv run pre-commit install        # format, lint, type, secret, commit-message checks
 
 uv run ruff format .             # format
 uv run ruff check --fix .        # lint
