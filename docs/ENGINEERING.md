@@ -276,6 +276,8 @@ Also:
 ## 7. Documentation
 
 * `README.md` (repo root): what it is, quickstart (`docker compose up`), how to run tests.
+* `ARCHITECTURE.md` (repo root): component map, job flow, and the rules table. Each rule names what enforces it.
+* `CONTRIBUTING.md` (repo root): recipes for common changes, and the table of docs to update with each kind of change.
 * `docs/PLAN.md`: spec. Update it in the same PR when behavior changes.
 * `docs/adr/NNNN-title.md`: Architecture Decision Records (context, decision, consequences) for any choice that is costly to reverse: e.g. LiteLLM required, no mid-run resume, gVisor in prod, patch-based PR creation.
 * `CHANGELOG.md`: generated from Conventional Commits on release.
