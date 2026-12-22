@@ -107,6 +107,7 @@ Each rule names what enforces it. A rule with **review** in the last column has 
 | Known per-job secrets never appear in `job_logs` or in log output. | Kiln stores the logs and shows them to users. | `tests/unit/test_redaction.py`, `tests/unit/test_logging.py`, 100% branch coverage on `app/log.py` in CI |
 | Only `app/config.py` reads env vars. | One place holds all settings and their validation. | Ruff `TID251` (`banned-api` in `pyproject.toml`) |
 | Imports point inward. | This keeps the layers testable with fakes. | `lint-imports` in CI |
+| Only `app/sandbox/` imports `docker`. Only `app/github/git_ops.py` imports `subprocess`. | One module applies the container limits. Only the code that holds the GitHub token starts processes. | `tests/unit/test_import_boundaries.py` |
 | Errors are `FactoryError` subclasses and carry a `FailureReason`. Never rename a `FailureReason` value. | The DB, the API, and the issue comments store the value. | `tests/unit/test_errors.py`. Renames: review. |
 | No secret, token, or issue body in an exception message. | Exception messages go to logs and to issue comments. | Redaction of log output. The rest: review. |
 | State changes use a conditional `UPDATE ... WHERE status = :expected`. | Redis can deliver a job two times. | Planned: test in Step 4. The rest: review. |
