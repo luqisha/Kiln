@@ -6,6 +6,7 @@ Read before writing code:
 * `docs/ENGINEERING.md`: coding standards, clean code rules, testing strategy, git workflow. Follow it.
 * `ARCHITECTURE.md`: component map, job flow, and the rules table with what enforces each rule. Read it before you add a module.
 * `CONTRIBUTING.md`: recipes for common changes, and the table of docs to update with each kind of change. Follow it.
+* `docs/open-decisions.md` and `docs/backlog.md`: questions for the owner, and work left for later. Report the open rows when asked for status.
 
 ## Commands
 

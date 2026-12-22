@@ -40,6 +40,8 @@ If a change makes a doc wrong, fix the doc in the same commit. The milestone rev
 | adds a setting to `app/config.py` | `.env.example` |
 | changes behavior that the spec describes | `docs/PLAN.md` |
 | makes a decision that is costly to reverse | A new ADR in `docs/adr/` |
+| works around a decision that only the owner can make, or the owner makes that decision | `docs/open-decisions.md` |
+| leaves known work for later, or does an item from the backlog | `docs/backlog.md` |
 
 ## Recipes
 

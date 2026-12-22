@@ -281,6 +281,8 @@ Also:
 * `docs/PLAN.md`: spec. Update it in the same PR when behavior changes.
 * `docs/adr/NNNN-title.md`: Architecture Decision Records (context, decision, consequences) for any choice that is costly to reverse: e.g. LiteLLM required, no mid-run resume, gVisor in prod, patch-based PR creation.
 * `CHANGELOG.md`: generated from Conventional Commits on release.
+* `docs/open-decisions.md`: questions that only the owner can answer, with the current workaround.
+* `docs/backlog.md`: work left unfinished on purpose.
 * `.env.example`: every setting from `config.py`, with no real values.
 
 ### Writing style: ASD-STE100
