@@ -314,6 +314,26 @@ A milestone is done only when:
 4. Coverage gates hold.
 5. `docker compose up` still starts every service and `/health` returns 200.
 6. Docs and ADRs updated.
+7. A milestone review passes (see below).
+8. The last commit of the milestone has a tag.
+
+### Milestone review
+
+1. Start a new agent that did not write the code. Use the largest available model.
+2. Give it the diff since the previous milestone tag (`git diff m<N-1>..HEAD`). For Step 1, use the diff since the first commit.
+3. Tell it to check the diff against these items:
+   * The acceptance criteria of the milestone in PLAN.md §8.
+   * The rules table in `ARCHITECTURE.md`.
+   * The rules in this file.
+   * The "Docs move with the code" table in `CONTRIBUTING.md`. A doc that the code made wrong is a finding.
+4. Fix each finding. Then start a new review. Do this again until the review has no findings.
+
+### Milestone tags
+
+* Tag the last commit of PLAN.md Step N as `mN` (`m1` to `m6`). Use an annotated tag: `git tag -a m1 -m "PLAN.md Step 1"`.
+* Push the tag with `git push origin mN`.
+* Do not move or delete a tag after you push it. To undo a bad milestone, revert its commits in a new commit.
+* When you tag a milestone, set its **Status** to `Built` in the components table of `ARCHITECTURE.md`.
 
 ## 9. Bootstrap Checklist (do before PLAN.md Step 1)
 

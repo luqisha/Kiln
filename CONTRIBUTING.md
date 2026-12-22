@@ -116,4 +116,6 @@ A change is ready when all of these are true:
 3. Each doc that the change made wrong is fixed.
 4. Each new decision has an ADR.
 
+At the end of each milestone, do the milestone review and add the tag in `docs/ENGINEERING.md` §8.
+
 A reviewer reads the change against the PLAN.md milestone, the rules in [ARCHITECTURE.md](ARCHITECTURE.md#rules-the-code-depends-on), and the PR template checklist.

@@ -29,5 +29,6 @@ uv run pytest -m docker                    # integration, needs Docker
 * Raise subclasses of `app.errors.FactoryError`; each carries a `FailureReason`.
 * Log with `structlog`. Wrap job code in `app.log.job_secrets(...)` so per-job secrets are redacted; store command output with `app.log.redact` and `truncate_tail`.
 * Imports point inward only (contract in `pyproject.toml`, checked by `lint-imports`).
+* A milestone is done only after a review by a fresh agent and a tag `mN` (`docs/ENGINEERING.md` §8).
 * Every PLAN.md §7 rule needs a test that fails if the rule breaks. Bug fixes need a regression test.
 * Package dir is `app/`; the PLAN.md tree's root `software-factory/` is this repo (`kiln`).
