@@ -10,6 +10,20 @@ This file gives the steps for common changes, and the rule for which docs to upd
 
 Run `make check`. It runs what the CI `lint` and `unit` jobs run. Run `make fix` to format the code and fix lint errors. Run `make test-docker` if your change touches the sandbox.
 
+## Fake servers
+
+Tests never call real GitHub or a real LLM provider. `fakes/` holds small FastAPI apps that act as these services:
+
+| Fake | Endpoints | Run it on its own |
+| --- | --- | --- |
+| `fakes/github.py` | Installation token, collaborator permission, create pull request, issue comment | `uv run uvicorn --factory fakes.github:create_app --port 4010` |
+| `fakes/litellm.py` | `/health/liveliness`, `/key/generate`, `/key/delete`, `/key/info` | `uv run uvicorn --factory fakes.litellm:create_app --port 4011` |
+
+* In a unit test, pass a `FakeGitHub` or `FakeLiteLLM` object to `create_app()`. Send requests with `httpx.ASGITransport`. Then read the object to see what Kiln sent.
+* In an integration test, run the fake with `uvicorn` on the agent network.
+* The fakes reject unknown request fields. A typo in a request from Kiln fails the test.
+* When Kiln calls a new endpoint, add the endpoint to the fake and add a test in `tests/unit/test_fake_*.py`.
+
 ## Docs move with the code
 
 If a change makes a doc wrong, fix the doc in the same commit. The milestone review counts an out-of-date doc as a finding.

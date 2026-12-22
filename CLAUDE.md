@@ -12,7 +12,7 @@ Read before writing code:
 ```bash
 uv run ruff format .
 uv run ruff check --fix .
-uv run mypy app tests
+uv run mypy app tests fakes
 uv run lint-imports
 uv run pytest -m "not docker and not db"   # fast unit tests
 uv run pytest -m docker                    # integration, needs Docker

@@ -111,6 +111,7 @@ Each rule names what enforces it. A rule with **review** in the last column has 
 | Errors are `FactoryError` subclasses and carry a `FailureReason`. Never rename a `FailureReason` value. | The DB, the API, and the issue comments store the value. | `tests/unit/test_errors.py`. Renames: review. |
 | No secret, token, or issue body in an exception message. | Exception messages go to logs and to issue comments. | Redaction of log output. The rest: review. |
 | State changes use a conditional `UPDATE ... WHERE status = :expected`. | Redis can deliver a job two times. | Planned: test in Step 4. The rest: review. |
+| No unit or integration test calls real GitHub or a real LLM provider. | Tests must be fast and repeatable, and must not spend money. | `pytest-socket` blocks the network in unit tests. Fakes in `fakes/`. |
 | No secrets in git. | Secrets in history stay public after you remove them. | `gitleaks` in pre-commit and in CI |
 | Commit messages and PR titles follow Conventional Commits. | Squash-merge makes the PR title the commit on `main`. | `commit-msg` hook. `pr-title` workflow. |
 

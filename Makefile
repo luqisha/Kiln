@@ -11,7 +11,7 @@ fix:
 lint:
 	uv run ruff format --check .
 	uv run ruff check .
-	uv run mypy app tests
+	uv run mypy app tests fakes
 	uv run lint-imports
 
 test:
